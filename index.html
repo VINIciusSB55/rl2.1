@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rocket League Universe - Perfil de jogador, mecânicas avançadas, mapas populares e comunidade do jogo Rocket League">
+    <title>Rocket League Universe - Perfil do Jogador sberse._.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #F27121;
+            --secondary: #8A2BE2;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            transition: background-color 0.5s;
+        }
+        
+        .theme-classic {
+            --primary: #F27121;
+            --secondary: #8A2BE2;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+        }
+        
+        .theme-dark {
+            --primary: #8A2BE2;
+            --secondary: #00BFFF;
+            --dark: #0F0F1B;
+            --light: #E0E0E0;
+        }
+        
+        .theme-arena {
+            --primary: #FFA500;
+            --secondary: #FF4500;
+            --dark: #121212;
+            --light: #FFFFFF;
+        }
+        
+        .card {
+            backdrop-filter: blur(10px);
+            background-color: rgba(26, 26, 46, 0.7);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .avatar {
+            border: 3px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--primary);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .comment-box {
+            border-left: 3px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .comment-box:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .mechanics-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .flex-wrap {
+                flex-direction: column;
+            }
+            
+            .avatar-container {
+                margin-bottom: 20px;
+            }
+        }
+        
+        /* Accessibility improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Focus styles for better keyboard navigation */
+        button:focus,
+        input:focus,
+        textarea:focus,
+        a:focus {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+        
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1000;
+        }
+        
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .card {
+                border: 2px solid var(--primary);
+            }
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Narrator button styles */
+        .narrator-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(26, 26, 46, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+        }
+        
+        .narrator-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .narrator-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .narrator-btn:focus {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+        
+        .narrator-btn.active {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+        }
+        
+        .narrator-btn.paused {
+            background: linear-gradient(45deg, #ff9800, #f57c00);
+        }
+        
+        .voice-selector {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid var(--primary);
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        
+        .voice-selector:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 1px;
+        }
+        
+        .narrator-status {
+            font-size: 12px;
+            color: var(--light);
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .narrator-controls {
+                top: 10px;
+                right: 10px;
+                padding: 10px;
+            }
+            
+            .narrator-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body class="theme-classic">
+    <!-- Skip link for screen readers -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <!-- Narrator Controls -->
+    <div class="narrator-controls" role="region" aria-label="Controles de narração">
+        <button id="narratorBtn" class="narrator-btn" onclick="toggleNarrator()" aria-describedby="narrator-desc">
+            <span id="narrator-icon">🔊</span>
+            <span id="narrator-text">Iniciar Narração</span>
+        </button>
+        <div id="narrator-desc" class="sr-only">Ativar ou desativar a narração do conteúdo da página</div>
+        
+        <select id="voiceSelector" class="voice-selector" onchange="changeVoice()" aria-label="Selecionar tipo de voz">
+            <option value="female">Voz Feminina</option>
+            <option value="male">Voz Masculina</option>
+        </select>
+        
+        <div class="narrator-status" id="narratorStatus" aria-live="polite">
+            Narração desativada
+        </div>
+    </div>
+    
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12" role="banner">
+            <div class="flex items-center">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCur7yqG5ae0DFVqUGU3TFeA-n7j4yS9dCOw&s" alt="Logo do Rocket League - Carro futurístico com bola de futebol" class="mr-4" width="50" height="50"/>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">ROCKET LEAGUE UNIVERSE</h1>
+            </div>
+            <nav role="navigation" aria-label="Seletor de temas">
+                <div class="flex space-x-4">
+                    <button onclick="changeTheme('classic')" class="px-4 py-2 rounded-full btn-primary text-white" aria-pressed="true" aria-describedby="theme-classic-desc">
+                        Classic
+                        <span id="theme-classic-desc" class="sr-only">Tema clássico com cores laranja e roxo</span>
+                    </button>
+                    <button onclick="changeTheme('dark')" class="px-4 py-2 rounded-full btn-primary text-white" aria-pressed="false" aria-describedby="theme-dark-desc">
+                        Dark
+                        <span id="theme-dark-desc" class="sr-only">Tema escuro com cores roxo e azul</span>
+                    </button>
+                    <button onclick="changeTheme('arena')" class="px-4 py-2 rounded-full btn-primary text-white" aria-pressed="false" aria-describedby="theme-arena-desc">
+                        Arena
+                        <span id="theme-arena-desc" class="sr-only">Tema arena com cores laranja e vermelho</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+        
+        <main id="main-content" role="main">
+        
+        <!-- Profile Section -->
+        <section class="card p-8 mb-12" aria-labelledby="profile-heading">
+            <h2 id="profile-heading" class="sr-only">Perfil do Jogador</h2>
+            <div class="flex flex-wrap items-center">
+                <div class="avatar-container flex flex-col items-center mr-12">
+                    <img src="https://avatars.githubusercontent.com/u/94744527?s=200&v=4" width="192" height="192" alt="Avatar do jogador sberse._. - Imagem de perfil personalizada do GitHub" class="rounded-full avatar w-48 h-48 object-cover mb-4"/>
+                    <div class="flex space-x-4" role="group" aria-label="Ações do avatar">
+                        <button class="px-6 py-2 rounded-full btn-primary text-white" aria-describedby="edit-avatar-desc">
+                            Editar Avatar
+                            <span id="edit-avatar-desc" class="sr-only">Abrir editor de avatar personalizado</span>
+                        </button>
+                        <button class="px-6 py-2 rounded-full bg-gray-700 text-white" aria-describedby="change-photo-desc">
+                            Trocar Foto
+                            <span id="change-photo-desc" class="sr-only">Fazer upload de nova foto de perfil</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1 min-w-0">
+                    <h2 class="text-2xl font-bold mb-2">sberse._.</h2>
+                    <p class="text-lg opacity-90 mb-4" aria-label="Informações do jogador">Champion III | 750+ Hours | Main: Fennec</p>
+                    
+                    <div class="bg-gray-800 p-4 rounded-lg mb-4" role="region" aria-labelledby="about-heading">
+                        <h3 id="about-heading" class="font-bold text-primary mb-2">SOBRE MIM</h3>
+                        <p class="opacity-90">Jogador competitivo de Rocket League desde 2023. Especialista em air dribbles e rotation. Atualmente focado em aprimorar minhas mecânicas de speed flip e flip reset. Vamos jogar juntos!</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4" role="region" aria-label="Estatísticas do jogador">
+                        <div class="bg-gray-800 p-3 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-secondary font-bold" id="fav-modes">MODOS FAVORITOS</div>
+                            <div class="mt-1" aria-labelledby="fav-modes">2v2 • 3v3 • 1v1</div>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-secondary font-bold" id="play-style">ESTILO DE JOGO</div>
+                            <div class="mt-1" aria-labelledby="play-style">Ofensivo • Rotação Rápida</div>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-secondary font-bold" id="region">REGIAO</div>
+                            <div class="mt-1" aria-labelledby="region">América do Sul (SAM)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Game Details Section -->
+        <section class="card p-8 mb-12" aria-labelledby="game-details-heading">
+            <h2 id="game-details-heading" class="text-2xl font-bold mb-6 pb-2 border-b-2 border-primary">DETALHES DO JOGO</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">INFORMAÇÕES GERAIS</h3>
+                    <ul class="space-y-3" role="list">
+                        <li class="flex items-center" role="listitem"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2" aria-hidden="true"></span> <strong>Lançamento:</strong> 7 de julho de 2015</li>
+                        <li class="flex items-center" role="listitem"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2" aria-hidden="true"></span> <strong>Desenvolvedor:</strong> Psyonix</li>
+                        <li class="flex items-center" role="listitem"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2" aria-hidden="true"></span> <strong>Gênero:</strong> Esportes</li>
+                        <li class="flex items-center" role="listitem"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2" aria-hidden="true"></span> <strong>Plataformas:</strong> PC, PlayStation, Xbox, Nintendo Switch</li>
+                        <li class="flex items-center" role="listitem"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2" aria-hidden="true"></span> <strong>Modos:</strong> 1v1, 2v2, 3v3, 4v4, Modos Extras</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">ESTATÍSTICAS ATUAIS</h3>
+                    <div class="space-y-3" role="region" aria-label="Estatísticas em tempo real do jogo">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Jogadores Online:</span>
+                                <span>125,000+</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="75% da capacidade máxima de jogadores online">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Partidas Hoje:</span>
+                                <span>4.2M+</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="85% da meta diária de partidas">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Torneios Ativos:</span>
+                                <span>320+</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="60% da capacidade máxima de torneios">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-container mb-8" role="region" aria-labelledby="video-heading">
+                <h3 id="video-heading" class="sr-only">Vídeo oficial do Rocket League</h3>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/OmMF9EDbmQQ?rel=0" title="Vídeo oficial do Rocket League - Trailer de gameplay mostrando carros jogando futebol" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg flex items-center justify-between mb-8" role="region" aria-labelledby="music-heading">
+                <div>
+                    <h3 id="music-heading" class="text-xl font-bold text-primary mb-2">MUSICA OFICIAL</h3>
+                    <p class="opacity-90">Rocket League x Monstercat - Playlist Oficial</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="playBtn" onclick="toggleMusic()" class="px-6 py-2 rounded-full btn-primary text-white" aria-describedby="music-control-desc" aria-pressed="false">
+                        PLAY
+                        <span id="music-control-desc" class="sr-only">Reproduzir ou pausar música de fundo</span>
+                    </button>
+                    <audio id="music" loop aria-label="Música de fundo do Rocket League">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        <p>Seu navegador não suporta o elemento de áudio.</p>
+                    </audio>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-primary">MAPAS POPULARES</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4" role="region" aria-label="Galeria de mapas populares">
+                    <div class="relative group overflow-hidden rounded-lg h-32" role="img" aria-labelledby="map1-title">
+                        <img src="https://images.steamusercontent.com/ugc/2276068616004693366/474A6A791C425436F7D3452392317E4D05F078D1/?imw=637&imh=358&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true" alt="DFH Stadium - Arena padrão do Rocket League com arquibancadas lotadas de torcedores e iluminação profissional" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <div class="font-bold" id="map1-title">DFH Stadium</div>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg h-32" role="img" aria-labelledby="map2-title">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJUe5Acbo6FGaBcQfiNFNNvfOGE3w6Xi22lA&s" alt="Mannfield - Arena aberta do Rocket League com céu noturno estrelado e atmosfera serena" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <div class="font-bold" id="map2-title">Mannfield</div>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg h-32" role="img" aria-labelledby="map3-title">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScyCCe0Y4gprCl2At-LiGdq4NjOeTncEGRBw&s" alt="Urban Central - Ambiente urbano futurístico do Rocket League com luzes neon e arquitetura moderna" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <div class="font-bold" id="map3-title">Urban Central</div>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg h-32" role="img" aria-labelledby="map4-title">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFgpgo0V1Iz4LSw6Ax_Aqz2MkGlzMIRrwqUA&s" alt="Salty Shores - Arena na praia do Rocket League com pôr do sol dourado e ondas ao fundo" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <div class="font-bold" id="map4-title">Salty Shores</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Mechanics Section -->
+        <section class="card p-8 mb-12" aria-labelledby="mechanics-heading">
+            <h2 id="mechanics-heading" class="text-2xl font-bold mb-6 pb-2 border-b-2 border-primary">MECÂNICAS AVANÇADAS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8" role="region" aria-label="Lista de mecânicas avançadas do Rocket League">
+                <article class="flex items-start">
+                    <div class="mechanics-icon" aria-hidden="true">
+                        <span role="img" aria-label="Ícone de foguete">🚀</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Flip Reset</h3>
+                        <p class="opacity-90">Técnica avançada onde você recupera seu flip ao tocar todas as quatro rodas no teto ou bola. Requer precisão e tempo perfeito.</p>
+                        <div class="mt-3 flex space-x-2" role="group" aria-label="Tags da mecânica">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs" role="tag">Avançado</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs" role="tag">Aéreo</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="flex items-start">
+                    <div class="mechanics-icon" aria-hidden="true">
+                        <span role="img" aria-label="Ícone de rotação">🔄</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Wave Dash</h3>
+                        <p class="opacity-90">Movimento que permite manter o momentum após cair de um pulo. Feito virando o carro lateralmente e fazendo um dodge para o chão.</p>
+                        <div class="mt-3 flex space-x-2" role="group" aria-label="Tags da mecânica">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs" role="tag">Intermediário</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs" role="tag">Ground Play</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="flex items-start">
+                    <div class="mechanics-icon" aria-hidden="true">
+                        <span role="img" aria-label="Ícone de rotação contínua">🌪️</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Air Dribble</h3>
+                        <p class="opacity-90">Controle a bola no ar mantendo contato constante enquanto voa em direção ao gol adversário. Requer controle preciso de boost e stick.</p>
+                        <div class="mt-3 flex space-x-2" role="group" aria-label="Tags da mecânica">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs" role="tag">Intermediário</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs" role="tag">Aéreo</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="flex items-start">
+                    <div class="mechanics-icon" aria-hidden="true">
+                        <span role="img" aria-label="Ícone de velocidade">⚡</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Speed Flip</h3>
+                        <p class="opacity-90">Uma combinação de flip e cancelamento para ganhar velocidade rapidamente. Essencial para recuperações e ataques rápidos.</p>
+                        <div class="mt-3 flex space-x-2" role="group" aria-label="Tags da mecânica">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs" role="tag">Avançado</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs" role="tag">Mecânica</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <!-- Community Section -->
+        <section class="card p-8 mb-12" aria-labelledby="community-heading">
+            <h2 id="community-heading" class="text-2xl font-bold mb-6 pb-2 border-b-2 border-primary">COMUNIDADE</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">ULTIMOS COMENTARIOS</h3>
+                    <div class="space-y-6" role="region" aria-label="Comentários recentes da comunidade">
+                        <article class="comment-box p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <img src="https://via.placeholder.com/40" alt="Avatar do usuário JogadorPro123" class="rounded-full w-10 h-10 mr-3"/>
+                                <span class="font-bold">JogadorPro123</span>
+                            </div>
+                            <p class="opacity-90">"Adorei as dicas de air dribble! Consegui melhorar muito meu controle de bola no ar."</p>
+                        </article>
+                        <article class="comment-box p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <img src="https://via.placeholder.com/40" alt="Avatar do usuário NoobSlayerBR" class="rounded-full w-10 h-10 mr-3"/>
+                                <span class="font-bold">NoobSlayerBR</span>
+                            </div>
+                            <p class="opacity-90">"O mapa Salty Shores é o meu favorito para relaxar. Boa escolha!"</p>
+                        </article>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">DEIXE SEU COMENTARIO</h3>
+                    <form class="space-y-4" role="form" aria-labelledby="comment-form-heading">
+                        <h4 id="comment-form-heading" class="sr-only">Formulário para deixar comentário</h4>
+                        <div>
+                            <label for="commentName" class="block text-sm font-bold mb-1">Nome: <span aria-label="campo obrigatório">*</span></label>
+                            <input type="text" id="commentName" name="commentName" required aria-describedby="name-help" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:border-primary" placeholder="Seu nome"/>
+                            <div id="name-help" class="sr-only">Digite seu nome para identificação no comentário</div>
+                        </div>
+                        <div>
+                            <label for="commentText" class="block text-sm font-bold mb-1">Comentário: <span aria-label="campo obrigatório">*</span></label>
+                            <textarea id="commentText" name="commentText" rows="5" required aria-describedby="comment-help" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:border-primary" placeholder="Seu comentário"></textarea>
+                            <div id="comment-help" class="sr-only">Escreva seu comentário sobre o conteúdo da página</div>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-full btn-primary text-white font-bold" aria-describedby="submit-help">
+                            Enviar Comentário
+                            <span id="submit-help" class="sr-only">Clique para enviar seu comentário</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        </main>
+        
+        <!-- Footer -->
+        <footer class="text-center opacity-75 mt-12" role="contentinfo">
+            <p>&copy; 2025 Rocket League Universe. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function changeTheme(theme) {
+            document.body.className = '';
+            document.body.classList.add('theme-' + theme);
+            
+            // Update aria-pressed states for theme buttons
+            const buttons = document.querySelectorAll('nav[aria-label="Seletor de temas"] button');
+            buttons.forEach(button => {
+                const isActive = button.textContent.trim().toLowerCase() === theme;
+                button.setAttribute('aria-pressed', isActive.toString());
+            });
+            
+            // Announce theme change to screen readers
+            const announcement = document.createElement('div');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.setAttribute('aria-atomic', 'true');
+            announcement.className = 'sr-only';
+            announcement.textContent = `Tema alterado para ${theme}`;
+            document.body.appendChild(announcement);
+            
+            // Remove announcement after screen reader has time to read it
+            setTimeout(() => {
+                document.body.removeChild(announcement);
+            }, 1000);
+        }
+        
+        const music = document.getElementById('music');
+        const playBtn = document.getElementById('playBtn');
+        
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().then(() => {
+                    playBtn.textContent = 'PAUSE';
+                    playBtn.setAttribute('aria-pressed', 'true');
+                    announceToScreenReader('Música iniciada');
+                }).catch(error => {
+                    console.error('Erro ao reproduzir música:', error);
+                    announceToScreenReader('Erro ao reproduzir música');
+                });
+            } else {
+                music.pause();
+                playBtn.textContent = 'PLAY';
+                playBtn.setAttribute('aria-pressed', 'false');
+                announceToScreenReader('Música pausada');
+            }
+        }
+        
+        function announceToScreenReader(message) {
+            const announcement = document.createElement('div');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.setAttribute('aria-atomic', 'true');
+            announcement.className = 'sr-only';
+            announcement.textContent = message;
+            document.body.appendChild(announcement);
+            
+            setTimeout(() => {
+                if (document.body.contains(announcement)) {
+                    document.body.removeChild(announcement);
+                }
+            }, 1000);
+        }
+        
+        // Keyboard navigation improvements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add keyboard support for theme buttons
+            const themeButtons = document.querySelectorAll('nav[aria-label="Seletor de temas"] button');
+            themeButtons.forEach((button, index) => {
+                button.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const nextIndex = e.key === 'ArrowRight' 
+                            ? (index + 1) % themeButtons.length 
+                            : (index - 1 + themeButtons.length) % themeButtons.length;
+                        themeButtons[nextIndex].focus();
+                    }
+                });
+            });
+            
+            // Add form validation feedback
+            const form = document.querySelector('form[role="form"]');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('commentName').value.trim();
+                    const comment = document.getElementById('commentText').value.trim();
+                    
+                    if (!name || !comment) {
+                        announceToScreenReader('Por favor, preencha todos os campos obrigatórios');
+                        return;
+                    }
+                    
+                    announceToScreenReader('Comentário enviado com sucesso!');
+                    form.reset();
+                });
+            }
+            
+            // Add live region for dynamic content updates
+            const liveRegion = document.createElement('div');
+            liveRegion.setAttribute('aria-live', 'polite');
+            liveRegion.setAttribute('aria-atomic', 'false');
+            liveRegion.className = 'sr-only';
+            liveRegion.id = 'live-region';
+            document.body.appendChild(liveRegion);
+            
+            // Initialize narrator
+            initializeNarrator();
+        });
+        
+        // Narrator functionality
+        let narratorActive = false;
+        let currentUtterance = null;
+        let speechSynthesis = window.speechSynthesis;
+        let selectedVoice = null;
+        let narratorQueue = [];
+        let currentIndex = 0;
+        
+        function initializeNarrator() {
+            // Wait for voices to be loaded
+            if (speechSynthesis.getVoices().length === 0) {
+                speechSynthesis.addEventListener('voiceschanged', initializeNarrator);
+                return;
+            }
+            
+            // Set default voice
+            changeVoice();
+        }
+        
+        function changeVoice() {
+            const voiceSelector = document.getElementById('voiceSelector');
+            const selectedType = voiceSelector.value;
+            const voices = speechSynthesis.getVoices();
+            
+            // Filter voices by language (Portuguese)
+            const portugueseVoices = voices.filter(voice => 
+                voice.lang.startsWith('pt') || voice.lang.startsWith('pt-BR')
+            );
+            
+            if (portugueseVoices.length > 0) {
+                // Try to find the preferred gender
+                if (selectedType === 'female') {
+                    selectedVoice = portugueseVoices.find(voice => 
+                        voice.name.toLowerCase().includes('female') || 
+                        voice.name.toLowerCase().includes('feminina') ||
+                        voice.name.toLowerCase().includes('maria') ||
+                        voice.name.toLowerCase().includes('ana')
+                    ) || portugueseVoices[0];
+                } else {
+                    selectedVoice = portugueseVoices.find(voice => 
+                        voice.name.toLowerCase().includes('male') || 
+                        voice.name.toLowerCase().includes('masculina') ||
+                        voice.name.toLowerCase().includes('joão') ||
+                        voice.name.toLowerCase().includes('carlos')
+                    ) || portugueseVoices[0];
+                }
+            } else {
+                // Fallback to any available voice
+                selectedVoice = voices.find(voice => voice.default) || voices[0];
+            }
+            
+            announceToScreenReader(`Voz alterada para ${selectedVoice ? selectedVoice.name : 'padrão'}`);
+        }
+        
+        function toggleNarrator() {
+            const btn = document.getElementById('narratorBtn');
+            const icon = document.getElementById('narrator-icon');
+            const text = document.getElementById('narrator-text');
+            const status = document.getElementById('narratorStatus');
+            
+            if (!narratorActive) {
+                startNarration();
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+                icon.textContent = '⏸️';
+                text.textContent = 'Pausar Narração';
+                status.textContent = 'Narração ativa';
+                narratorActive = true;
+            } else {
+                stopNarration();
+                btn.classList.remove('active', 'paused');
+                btn.setAttribute('aria-pressed', 'false');
+                icon.textContent = '🔊';
+                text.textContent = 'Iniciar Narração';
+                status.textContent = 'Narração desativada';
+                narratorActive = false;
+            }
+        }
+        
+        function startNarration() {
+            // Get all readable content
+            const content = extractReadableContent();
+            narratorQueue = content;
+            currentIndex = 0;
+            
+            if (narratorQueue.length > 0) {
+                speakNext();
+            }
+        }
+        
+        function stopNarration() {
+            if (currentUtterance) {
+                speechSynthesis.cancel();
+                currentUtterance = null;
+            }
+            narratorQueue = [];
+            currentIndex = 0;
+        }
+        
+        function speakNext() {
+            if (currentIndex >= narratorQueue.length || !narratorActive) {
+                // Narration complete
+                const btn = document.getElementById('narratorBtn');
+                const icon = document.getElementById('narrator-icon');
+                const text = document.getElementById('narrator-text');
+                const status = document.getElementById('narratorStatus');
+                
+                btn.classList.remove('active', 'paused');
+                btn.setAttribute('aria-pressed', 'false');
+                icon.textContent = '🔊';
+                text.textContent = 'Iniciar Narração';
+                status.textContent = 'Narração concluída';
+                narratorActive = false;
+                return;
+            }
+            
+            const textToSpeak = narratorQueue[currentIndex];
+            currentUtterance = new SpeechSynthesisUtterance(textToSpeak);
+            
+            if (selectedVoice) {
+                currentUtterance.voice = selectedVoice;
+            }
+            
+            currentUtterance.rate = 0.9;
+            currentUtterance.pitch = 1;
+            currentUtterance.volume = 1;
+            
+            currentUtterance.onend = function() {
+                currentIndex++;
+                setTimeout(() => speakNext(), 500); // Small pause between sections
+            };
+            
+            currentUtterance.onerror = function(event) {
+                console.error('Speech synthesis error:', event);
+                currentIndex++;
+                speakNext();
+            };
+            
+            speechSynthesis.speak(currentUtterance);
+        }
+        
+        function extractReadableContent() {
+            const content = [];
+            
+            // Add title
+            const title = document.querySelector('h1');
+            if (title) {
+                content.push(`Título da página: ${title.textContent.trim()}`);
+            }
+            
+            // Add main sections
+            const sections = document.querySelectorAll('main section');
+            sections.forEach((section, index) => {
+                const heading = section.querySelector('h2, h3');
+                if (heading) {
+                    content.push(`Seção ${index + 1}: ${heading.textContent.trim()}`);
+                }
+                
+                // Add paragraphs and text content
+                const textElements = section.querySelectorAll('p, li, div:not(.sr-only)');
+                textElements.forEach(element => {
+                    const text = element.textContent.trim();
+                    if (text && text.length > 10 && !element.closest('.sr-only')) {
+                        // Clean up text
+                        const cleanText = text
+                            .replace(/\s+/g, ' ')
+                            .replace(/[•]/g, '')
+                            .trim();
+                        if (cleanText.length > 10) {
+                            content.push(cleanText);
+                        }
+                    }
+                });
+            });
+            
+            return content.filter(text => text && text.length > 5);
+        }
+    </script>
+</body>
+</html>
+
+
